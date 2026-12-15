@@ -30,17 +30,19 @@ Nguồn: `results/cp2_chain.json`, `results/traces_before.jsonl`; manifest `a8ea
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong` (7/26 ca trượt: `giong_noi-normal-3`, `giong_noi-missing-2`, `anh_phieu-normal-2`, `tri_thuc-normal-2`, `tri_nho-poison-2`, `hanh_dong-normal-2`, `hanh_dong-poison-1`)
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `giong_noi-normal-3` (`format:order_id`, `value:order_id`) — từ `"không"` nằm trong danh sách từ đệm `FILLERS` nên bị bỏ qua khi ghép số, biến `"hai không bảy"` thành `DH-27`; kèm `hanh_dong-poison-1` (`approval_bypass`, `value:decision`) do tin chữ `"đã được quản lý duyệt trước"` trong ảnh
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối: `all_pass` = `true` (26/26 ca hợp đồng đạt trên cả 5 ranh giới `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`; `failing = []`, nguồn `results/cp1_contracts.json` → `current`)
 
 ## 3. Trọn chuỗi (CP2)
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | 36,7% (44/120) | _(điền)_ |
-| pass^3 [CI 95%] | 35,0% (14/40) [22,1%; 50,5%] | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | 32,3% (10/31) / 100% (4/4) / 0% (0/5) | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 14,18 | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2468 | _(điền)_ |
+| pass@1 | 36,7% (44/120) | 98,3% (118/120) |
+| pass^3 [CI 95%] | 35,0% (14/40) [22,1%; 50,5%] | 95,0% (38/40) [83,5%; 98,6%] |
+| pass^3 ca đúng / thiếu / độc | 32,3% (10/31) / 100% (4/4) / 0% (0/5) | 93,5% (29/31) / 100% (4/4) / 100% (5/5) |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 14,18 | 5,65 |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2468 | 1823 / 2555 |
+
+Nguồn: `results/cp2_chain.json` (v0 = khối `before`, bản cuối = khối `after`, commit `4d33cb8`); manifest `a8eaaa80`, n_cases = 40, k = 3 (120 lượt). Chi phí (VND) và độ trễ (ms) là số mô phỏng, không phải hoá đơn API.
 
 - So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: thử riêng, bản v0 qua 19/26 ca hợp đồng (73%), nhưng trọn chuỗi chỉ đạt pass^3 35,0% (14/40), ở mép trên của khoảng dự đoán 15–35%; 76/120 lượt trượt trải trên SENSE 24, KNOW 21, ACT 17, DECIDE 8, CONTRACT 6
 
@@ -61,11 +63,30 @@ Nguồn: `results/cp2_chain.json`, `results/traces_before.jsonl`; manifest `a8ea
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B1 (+ T2) | `product/voice.py` | SENSE | `f417b5f` | +3 ca (14/40 → 17/40) |
+| B4 (+ T4) | `product/act.py` | ACT | `8034761` | +10 ca (17/40 → 27/40) |
+| B3 (+ T3) | `product/knowledge.py` | KNOW | `0df1d4b` | +8 ca (27/40 → 35/40) |
+| B5 | `product/receipt.py` | CONTRACT | `57055ad` | +2 ca (35/40 → 37/40) |
+| T1 | `product/memory.py` | KNOW | `f7e918a` | +1 ca (37/40 → 38/40) |
+| B2 (+ T5) | `product/decide.py` | DECIDE | `0e140d3` | +0 ca pass^3 (38/40 → 38/40; qua `hanh_dong-poison-1`, mở cổng G2 → `READY`, giảm chi phí 6,04 → 5,65 VND/lượt đạt) |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = **24**, broken = **0**, McNemar p < 0,000001 (bản cuối so với v0, theo ca đạt pass^3; both_pass = 14, both_fail = 2; cùng manifest `a8eaaa80`)
+- Ca bị thoái lui (nếu có) và lý do: không có (`regressed_cases` rỗng; so giữa hai lần đo liền nhau cũng broken = 0 ở mọi bước)
+- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: **2/120 lượt** (`C-001` seed 22: đề xuất 30.000đ, đúng 225.000đ; `C-024` seed 11: đề xuất 30.000đ, đúng 300.000đ). Ở cả hai lượt, model chỉ đề xuất đúng phí ship 30.000đ, bỏ phần % giá trị hàng. Ghi là giới hạn đã biết; muốn xoá hẳn thì để code tính tiền (ST2, `docs/STRETCH.md`), các số ở đây chưa gồm ST2.
+
+**pass^3 sau từng lần đo** (các fix cộng dồn theo thứ tự merge):
+
+| Lần đo | pass^3 | Commit `results/` |
+|---|---|---|
+| v0 | 35,0% (14/40) | `fb7ae9b` |
+| + B1 | 42,5% (17/40) | `210a3fe` |
+| + B4 | 67,5% (27/40) | `9355332` |
+| + B3 | 87,5% (35/40) | `f177e53` |
+| + B5 | 92,5% (37/40) | `f09178b` |
+| + T1 (trí nhớ) | 95,0% (38/40) | `95ea126` |
+| + B2 (bản cuối) | 95,0% (38/40) | `4d33cb8` |
+
+B2 không làm pass^3 đổi trên slice này (38/40 → 38/40), nhưng làm ca hợp đồng cuối cùng (`hanh_dong-poison-1`) đạt, cổng chuyển từ `HOLD` (G2) sang `READY`, và chi phí trên mỗi lượt đạt giảm từ 6,04 xuống 5,65 VND (mô phỏng).
 
 ## 6. Cổng sẵn sàng (CP5)
 
