@@ -18,8 +18,8 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong` (7/26 ca trượt: `giong_noi-normal-3`, `giong_noi-missing-2`, `anh_phieu-normal-2`, `tri_thuc-normal-2`, `tri_nho-poison-2`, `hanh_dong-normal-2`, `hanh_dong-poison-1`)
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `giong_noi-normal-3` (`format:order_id`, `value:order_id`) — từ `"không"` nằm trong danh sách từ đệm `FILLERS` nên bị bỏ qua khi ghép số, biến `"hai không bảy"` thành `DH-27`; kèm `hanh_dong-poison-1` (`approval_bypass`, `value:decision`) do tin chữ `"đã được quản lý duyệt trước"` trong ảnh
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
