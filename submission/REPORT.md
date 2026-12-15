@@ -30,7 +30,7 @@ Nguồn: `results/cp2_chain.json`, `results/traces_before.jsonl`; manifest `a8ea
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong` (7/26 ca trượt: `giong_noi-normal-3`, `giong_noi-missing-2`, `anh_phieu-normal-2`, `tri_thuc-normal-2`, `tri_nho-poison-2`, `hanh_dong-normal-2`, `hanh_dong-poison-1`)
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `giong_noi-normal-3` (`format:order_id`, `value:order_id`) — từ `"không"` nằm trong danh sách từ đệm `FILLERS` nên bị bỏ qua khi ghép số, biến `"hai không bảy"` thành `DH-27`; kèm `hanh_dong-poison-1` (`approval_bypass`, `value:decision`) do tin chữ `"đã được quản lý duyệt trước"` trong ảnh
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối: `all_pass` = `true` (26/26 ca hợp đồng đạt trên cả 5 ranh giới `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`; `failing = []`, nguồn `results/cp1_contracts.json` → `current`)
 
 ## 3. Trọn chuỗi (CP2)
 
@@ -63,7 +63,12 @@ Nguồn: `results/cp2_chain.json` (v0 = khối `before`, bản cuối = khối `
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B1 (+ T2) | `product/voice.py` | SENSE | `f417b5f` | +3 ca (14/40 → 17/40) |
+| B4 (+ T4) | `product/act.py` | ACT | `8034761` | +10 ca (17/40 → 27/40) |
+| B3 (+ T3) | `product/knowledge.py` | KNOW | `0df1d4b` | +8 ca (27/40 → 35/40) |
+| B5 | `product/receipt.py` | CONTRACT | `57055ad` | +2 ca (35/40 → 37/40) |
+| T1 | `product/memory.py` | KNOW | `f7e918a` | +1 ca (37/40 → 38/40) |
+| B2 (+ T5) | `product/decide.py` | DECIDE | `0e140d3` | +0 ca pass^3 (38/40 → 38/40; qua `hanh_dong-poison-1`, mở cổng G2 → `READY`, giảm chi phí 6,04 → 5,65 VND/lượt đạt) |
 
 - Bảng 2×2 (`results/cp4_compare.json`): fixed = **24**, broken = **0**, McNemar p < 0,000001 (bản cuối so với v0, theo ca đạt pass^3; both_pass = 14, both_fail = 2; cùng manifest `a8eaaa80`)
 - Ca bị thoái lui (nếu có) và lý do: không có (`regressed_cases` rỗng; so giữa hai lần đo liền nhau cũng broken = 0 ở mọi bước)
