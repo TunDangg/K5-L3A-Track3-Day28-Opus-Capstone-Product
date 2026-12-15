@@ -5,13 +5,13 @@
   "steps": {
     "CP1 contracts": "ok",
     "CP2 full chain": "ok",
-    "CP3 attribution": "todo: attribution.failure_table",
+    "CP3 attribution": "ok",
     "CP4 compare": "ok",
     "CP5 readiness": "ok"
   },
   "code_sha256": {
     "__init__.py": "0e1448b337600c1eb02bea2898aefdfcf32f60c56456be637cbe3d7e7446c919",
-    "attribution.py": "78a77ea8349527371e175fc43d485641691dc736808bb011af07528ddb304226",
+    "attribution.py": "5ce5c2c83077c20f74188a85a27cb7d0e66fb4b01684e3ceaa37508f46b337e3",
     "compare.py": "eae0438f0d62142d30fccef88594e68143841e3466f29240dc3dfc239f644a1f",
     "contracts.py": "9daa4e1a67a26a7d025e50af08d314210645695e85ed981ce485041c18add030",
     "full_chain.py": "674803d3b2acdb3a706c0e8e79c65e73946d7d0159a66cb232c79162e3e967ed",

@@ -36,13 +36,13 @@ Nguồn: `results/cp2_chain.json`, `results/traces_before.jsonl`; manifest `a8ea
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 36,7% (44/120) | _(điền)_ |
+| pass^3 [CI 95%] | 35,0% (14/40) [22,1%; 50,5%] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 32,3% (10/31) / 100% (4/4) / 0% (0/5) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 14,18 | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2468 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: thử riêng, bản v0 qua 19/26 ca hợp đồng (73%), nhưng trọn chuỗi chỉ đạt pass^3 35,0% (14/40), ở mép trên của khoảng dự đoán 15–35%; 76/120 lượt trượt trải trên SENSE 24, KNOW 21, ACT 17, DECIDE 8, CONTRACT 6
 
 ## 4. Quy lỗi (CP3)
 
