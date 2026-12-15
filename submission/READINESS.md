@@ -34,7 +34,8 @@
 - **Khi nào rollback:** cổng ra `ROLLBACK` (G0: bản mới tệ hơn có ý nghĩa, `broken > fixed` và McNemar p < 0,05), hoặc sau khi lên có phiếu trùng / phiếu > 300.000đ chưa duyệt.
 - **Ai bấm:** Trần Tuấn Đăng (P5) quyết và thực hiện; Ngô Huy Hoàng (P2) đo lại; Ngô Đức Thịnh (P1+P4) chẩn đoán lỗi.
 - **Các bước (khoảng 10 phút):** (1) ngừng tạo phiếu tự động, chuyển mọi ca sang người duyệt; (2) `git revert` commit sửa gây thoái lui (mỗi lỗi một commit nên revert được từng lỗi), hoặc trả `product/` về tag `quyloi-d28` (bản v0 đã đo); (3) `python run.py all` trên cùng manifest, xác nhận `same_manifest = true` và cổng không còn `ROLLBACK`; (4) đối chiếu phiếu đã ghi trong lúc lỗi và huỷ phiếu trùng qua người duyệt.
-- **Diễn tập:** chưa diễn tập riêng. Kế hoạch ở CP6: trên một nhánh tạm, revert một commit sửa, chạy `python run.py all`, ghi lại thời gian thực tế và cổng ra quyết định gì.
+- **Diễn tập (đã làm ở CP6, trên bản sao tạm của `main`, không đổi `main`):** giả sử bản sửa B4 gây sự cố, chạy `git revert -m 1 8034761` (commit merge `CP4: fix B4 (ACT)`) rồi `python run.py all`. Kết quả: phiếu trùng quay lại **30 lượt**, pass^3 CI 95% còn [0,572–0,839], cổng ra **HOLD**, bị chặn G2, G4, G6. Revert ngược lại rồi chạy `all`: cổng trở về **READY**. Phần máy chạy (revert + `all`) mất dưới 1 giây mỗi chiều; thời gian người thao tác (quyết định, push, báo nhóm) chưa đo.
+- **Bài học từ diễn tập:** G0 so bản mới với **bản v0**, không so với bản đang chạy. Bản bị gỡ B4 vẫn tốt hơn v0 (fixed 15, broken 0) nên G0 **không** ra ROLLBACK; sự thoái lui so với bản cuối chỉ bị bắt qua G2/G4/G6. Khi lên sản phẩm thật, nhóm nên so có cặp với **bản đang chạy** trước mỗi lần thay bản, không chỉ với v0.
 
 ## Quyết định cổng
 
