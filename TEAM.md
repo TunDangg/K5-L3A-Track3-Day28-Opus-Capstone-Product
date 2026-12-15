@@ -5,7 +5,7 @@
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Ngô Đức Thịnh | 2202603548 | P1+P4 | `starter/contracts.py`, `product/*.py`, REPORT mục 2 & bảng lỗi mục 5 (MSHV gốc: 2A202603548) |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
