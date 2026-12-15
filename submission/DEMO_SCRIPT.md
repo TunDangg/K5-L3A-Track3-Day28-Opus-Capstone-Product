@@ -64,4 +64,4 @@ mới | mã đọc: DH-750 | quyết định: PENDING_APPROVAL 635000đ | phiế
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+- Video nhịp 2 (`C-007`) và nhịp 3 (`C-020`): https://drive.google.com/file/d/1sCzon2qrw8L3sQ4bQt4TFyYLQPR9HvHW/view?usp=sharing
