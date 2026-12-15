@@ -48,14 +48,14 @@ Nguồn: `results/cp2_chain.json`, `results/traces_before.jsonl`; manifest `a8ea
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | 24 | _(điền)_ | _(điền)_ |
-| CONTRACT | 6 | _(điền)_ | _(điền)_ |
-| KNOW | 21 | _(điền)_ | _(điền)_ |
-| DECIDE | 8 | _(điền)_ | _(điền)_ |
-| ACT | 17 | _(điền)_ | _(điền)_ |
+| SENSE | 24 | 0 | _(điền)_ |
+| CONTRACT | 6 | 6 | _(điền)_ |
+| KNOW | 21 | 27 | _(điền)_ |
+| DECIDE | 8 | 11 | _(điền)_ |
+| ACT | 17 | 23 | _(điền)_ |
 
-- `first_fix` của bản v0 = `SENSE` (76/120 lượt trượt; số lượt / chi phí sửa: SENSE 24/1 = 24, ACT 17/1 = 17, KNOW 21/2 = 10,5, CONTRACT 6/1 = 6, DECIDE 8/3 ≈ 2,7; CHECKER 0). Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = `SENSE` (76/120 lượt trượt; số lượt / chi phí sửa: SENSE 24/1 = 24, ACT 17/1 = 17, KNOW 21/2 = 10,5, CONTRACT 6/1 = 6, DECIDE 8/3 ≈ 2,7; CHECKER 0). Nhóm có theo: B1 (`SENSE`) được sửa và merge đầu tiên (`f417b5f`) vì tỉ số cao nhất và đứng đầu chuỗi
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: sau khi sửa B1, `SENSE` 24 → 0 nhưng `ACT` 17 → 23, `KNOW` 21 → 27, `DECIDE` 8 → 11; tức 15 trong 24 lượt đó còn lỗi phía sau bị `SENSE` che (9 lượt còn lại đạt: pass@1 44/120 → 53/120)
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
