@@ -1,11 +1,16 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Opus (lớp L3A)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): L3A-OPUS
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
+| Trần Tuấn Đăng | 2202603618 | P5 | Trưởng nhóm, điều phối; CP0, CP5, CP6; `starter/readiness.py`, `READINESS.md`, `DEMO_SCRIPT.md`, tag |
 | Ngô Đức Thịnh | 2202603548 | P1+P4 | `starter/contracts.py`, `product/*.py`, REPORT mục 2 & bảng lỗi mục 5 (MSHV gốc: 2A202603548) |
+| Ngô Huy Hoàng | 2202603622 | P2 | `starter/full_chain.py` (CP2), `starter/compare.py` (CP4); chạy `run.py all`, commit `results/` |
+| Vũ Quang Thái | 2202603545 | P3 | `starter/attribution.py` (CP3); đọc lại diff `product/`, ca thử biên |
+
+MSHV ghi dạng chỉ chữ số theo yêu cầu của `run.py` (bỏ chữ `A`: `2A202603618` → `2202603618`). Tệp cá nhân: `submission/INDIVIDUAL/<MSHV chỉ số>.md`.
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
